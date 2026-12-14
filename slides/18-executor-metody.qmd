@@ -1,0 +1,43 @@
+## Executor i jego metody {.l13}
+
+::: {.absolute .card .bg-a4 .fs20 left=58 top=153 width=400 height=165}
+**`submit(fn, *args)`**
+
+zleca jedno zadanie, zwraca Future
+:::
+::: {.absolute .card .bg-a3 .fs20 left=58 top=338 width=400 height=165}
+**`map(fn, dane)`**
+
+ta sama funkcja dla wielu danych, wyniki po kolei
+:::
+::: {.absolute .card .bg-a1 .fs20 left=58 top=523 width=400 height=165}
+**`shutdown()`**
+
+zamyka pulę (with robi to sam)
+:::
+
+::: {.absolute left=480 top=153 width=740 height=535}
+```{.python .live layout="stack" ratio="72" font="15"}
+def demo_metody():
+    """METODY SZEFA KUCHNI"""
+    szef = ThreadPoolExecutor(max_workers=2)
+
+    nr_zamowienia = szef.submit(gotuj, "deser")
+    print("submit:", nr_zamowienia.result())
+
+    wyniki = szef.map(gotuj, ["deser", "zupa"])
+    print("map:   ", list(wyniki))
+
+    szef.shutdown()
+    try:
+        szef.submit(gotuj, "pizza")
+    except RuntimeError:
+        print("kuchnia zamknięta, nie przyjmujemy zamówień")
+
+demo_metody()
+```
+:::
+
+::: notes
+submit dla pojedynczego zadania, map dla wielu danych, shutdown zamyka pulę. Blok with robi to sam.
+:::

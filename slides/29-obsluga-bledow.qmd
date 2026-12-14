@@ -1,0 +1,48 @@
+## Obsługa błędów {.l13}
+
+::: {.absolute .circle .bg-a1 left=58 top=158 width=82 height=82}
+![](assets/img/ikona-ogien.png)
+:::
+::: {.absolute .t .fs18 .vc left=163 top=158 width=374 height=82}
+Wyjątek czeka w Future i pojawia się przy odbiorze wyniku
+:::
+::: {.absolute .circle .bg-a6 left=58 top=278 width=82 height=82}
+![](assets/img/ikona-niewidoczne.png)
+:::
+::: {.absolute .t .fs18 .vc left=163 top=278 width=374 height=82}
+Nie odbierzesz wyniku: możesz przeoczyć błąd
+:::
+::: {.absolute .circle .bg-a2 left=58 top=398 width=82 height=82}
+![](assets/img/ikona-zerwany-link.png)
+:::
+::: {.absolute .t .fs18 .vc left=163 top=398 width=374 height=82}
+map: błąd przerywa pętlę z wynikami
+:::
+::: {.absolute .circle .bg-a3 left=58 top=518 width=82 height=82}
+![](assets/img/ikona-zaliczone.png)
+:::
+::: {.absolute .t .fs18 .vc left=163 top=518 width=374 height=82}
+submit: każde zadanie obsługujesz osobno
+:::
+
+::: {.absolute left=572 top=115 width=647 height=528}
+```{.python .live layout="stack" ratio="78" font="15"}
+def gotuj(danie):
+    if danie == "tost":
+        raise ValueError("przypalony!")
+    return danie + " gotowe"
+
+with ThreadPoolExecutor() as szef:
+    zadania = [szef.submit(gotuj, d)
+               for d in ["zupa", "tost", "deser"]]
+    for f in as_completed(zadania):
+        try:
+            print(f.result())
+        except ValueError as blad:
+            print(blad)
+
+#   zupa gotowe
+#   przypalony!      <- błąd tostu, program działa dalej
+#   deser gotowe
+```
+:::

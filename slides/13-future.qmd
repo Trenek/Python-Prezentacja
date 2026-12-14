@@ -1,0 +1,10 @@
+## **Future,** czyli przyszły wynik {.l2}
+
+::: body
+- **Future to obiekt reprezentujący zadanie**, które zostało zlecone, ale może się jeszcze nie skończyć.
+- Dostajemy go od razu po wywołaniu submit, więc program może w tym czasie robić coś innego.
+- Gdy zadanie się zakończy, Future przechowuje **jego wynik** albo **wyjątek**.
+
+**Analogia**: numerek w restauracji. Zamówienie przyjęte, jedzenie odbierzesz później.\
+**Ważne**: obiektów Future nie tworzymy sami, robi to executor.
+:::

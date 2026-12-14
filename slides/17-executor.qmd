@@ -1,0 +1,7 @@
+## **Executor**, czyli wspólna podstawa {.l2}
+
+::: body
+- **Executor to abstrakcyjna klasa** z modułu concurrent.futures.
+- Nie tworzymy jej bezpośrednio.
+- Określa wspólny sposób zlecania zadań, a ThreadPoolExecutor i ProcessPoolExecutor są jej konkretnymi wersjami.
+:::

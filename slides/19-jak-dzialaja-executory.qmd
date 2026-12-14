@@ -1,0 +1,53 @@
+## Jak działają executory? {.l13}
+
+::: {.absolute .panel left=58 top=182 width=270 height=374}
+:::
+::: {.absolute .circle .bg-a4 left=135 top=221 width=116 height=116}
+![](assets/img/ikona-wysylanie.png)
+:::
+::: {.absolute .t .fs22 .b .center left=73 top=370 width=240 height=43}
+1\. Zlecamy
+:::
+::: {.absolute .t .fs18 .center left=82 top=427 width=222 height=106}
+Wywołujemy submit lub map.
+:::
+
+::: {.absolute .panel left=355 top=182 width=270 height=374}
+:::
+::: {.absolute .circle .bg-a5 left=432 top=221 width=116 height=116}
+![](assets/img/ikona-lista.png)
+:::
+::: {.absolute .t .fs22 .b .center left=370 top=370 width=240 height=43}
+2\. Kolejka
+:::
+::: {.absolute .t .fs18 .center left=379 top=427 width=222 height=106}
+Zadania czekają na wolnego workera.
+:::
+
+::: {.absolute .panel left=652 top=182 width=270 height=374}
+:::
+::: {.absolute .circle .bg-a3 left=729 top=221 width=116 height=116}
+![](assets/img/ikona-zebatki.png)
+:::
+::: {.absolute .t .fs22 .b .center left=667 top=370 width=240 height=43}
+3\. Wykonanie
+:::
+::: {.absolute .t .fs18 .center left=676 top=427 width=222 height=106}
+Wolny wątek lub proces bierze zadanie.
+:::
+
+::: {.absolute .panel left=949 top=182 width=270 height=374}
+:::
+::: {.absolute .circle .bg-a1 left=1026 top=221 width=116 height=116}
+![](assets/img/ikona-pudelko.png)
+:::
+::: {.absolute .t .fs22 .b .center left=964 top=370 width=240 height=43}
+4\. Future
+:::
+::: {.absolute .t .fs18 .center left=973 top=427 width=222 height=106}
+Zapisuje się w nim wynik albo błąd.
+:::
+
+::: notes
+Cztery kroki. Ważne: wynik albo błąd zawsze ląduje w obiekcie Future.
+:::

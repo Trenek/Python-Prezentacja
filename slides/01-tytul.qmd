@@ -1,0 +1,7 @@
+## Concurrency Models <br>Concurrent Executors<br>In Python {#tytul .l1}
+
+::: subtitle
+Mateusz Sas
+
+Marcin Sztukowski
+:::

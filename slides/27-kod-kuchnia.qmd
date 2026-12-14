@@ -1,0 +1,19 @@
+## Kod: kuchnia {.l13}
+
+::: {.absolute .t .fs18 .c-a6 left=58 top=110 width=1162 height=34}
+Trzy zamówienia naraz: ok. 3 s zamiast 6 s.
+:::
+
+::: {.absolute left=54 top=221 width=1161 height=311}
+```{.python .live layout="split" ratio="72" font="17"}
+def demo_wstep():
+    """WSTĘP: KUCHNIA"""
+    start = time.perf_counter()
+    with ThreadPoolExecutor() as szef:
+        for wynik in szef.map(gotuj, ["pizza", "zupa", "deser"]):
+            print(wynik)
+    print(f"czas: {time.perf_counter() - start:.1f} s (po kolei byłoby 6 s)")
+
+demo_wstep()
+```
+:::

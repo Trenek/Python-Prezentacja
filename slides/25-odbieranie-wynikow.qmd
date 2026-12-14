@@ -1,0 +1,9 @@
+## **Odbieranie wyników** {.l2}
+
+::: body
+W**yniki można odbierać na trzy sposoby:**
+
+- **map**: w kolejności danych wejściowych. Najprostszy, ale wolne zadanie wstrzymuje kolejne wyniki.
+- **as_completed**: w kolejności kończenia. Gotowe wyniki obsługujemy od razu.
+- **wait**: czeka na wybrany warunek (wszystkie zadania, pierwsze zakończone lub pierwszy błąd).
+:::

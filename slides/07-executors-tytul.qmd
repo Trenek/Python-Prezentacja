@@ -1,0 +1,5 @@
+## **Concurrent Executors w Pythonie** {#executors-tytul .l13}
+
+::: {.absolute .circle .bg-a1 left=922 top=192 width=288 height=288}
+![](assets/img/ikona-sztucce.png)
+:::

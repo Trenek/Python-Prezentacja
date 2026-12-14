@@ -1,0 +1,73 @@
+## Future: najważniejsze metody {.l13}
+
+::: {.absolute .panel left=58 top=154 width=571 height=139}
+:::
+::: {.absolute .circle .bg-a3 left=82 top=180 width=86 height=86}
+![](assets/img/ikona-sztucce.png)
+:::
+::: {.absolute .t .fs20 .b left=192 top=180 width=422 height=43}
+`result()`
+:::
+::: {.absolute .t .fs18 left=192 top=231 width=422 height=38}
+czeka i zwraca wynik
+:::
+
+::: {.absolute .panel left=648 top=154 width=571 height=139}
+:::
+::: {.absolute .circle .bg-a1 left=672 top=180 width=86 height=86}
+![](assets/img/ikona-ostrzezenie.png)
+:::
+::: {.absolute .t .fs20 .b left=782 top=180 width=422 height=43}
+`exception()`
+:::
+::: {.absolute .t .fs18 left=782 top=231 width=422 height=38}
+czeka, zwraca błąd albo None
+:::
+
+::: {.absolute .panel left=58 top=317 width=571 height=139}
+:::
+::: {.absolute .circle .bg-a4 left=82 top=343 width=86 height=86}
+![](assets/img/ikona-zaliczone.png)
+:::
+::: {.absolute .t .fs20 .b left=192 top=343 width=422 height=43}
+`done()`
+:::
+::: {.absolute .t .fs18 left=192 top=394 width=422 height=38}
+czy zakończone lub anulowane
+:::
+
+::: {.absolute .panel left=648 top=317 width=571 height=139}
+:::
+::: {.absolute .circle .bg-a2 left=672 top=343 width=86 height=86}
+![](assets/img/ikona-ogien.png)
+:::
+::: {.absolute .t .fs20 .b left=782 top=343 width=422 height=43}
+`running()`
+:::
+::: {.absolute .t .fs18 left=782 top=394 width=422 height=38}
+czy właśnie działa
+:::
+
+::: {.absolute .panel left=58 top=480 width=571 height=139}
+:::
+::: {.absolute .circle .bg-a6 left=82 top=506 width=86 height=86}
+![](assets/img/ikona-zakaz.png)
+:::
+::: {.absolute .t .fs20 .b left=192 top=506 width=422 height=43}
+`cancel()`
+:::
+::: {.absolute .t .fs18 left=192 top=557 width=422 height=38}
+anuluje, jeśli nie ruszyło
+:::
+
+::: {.absolute .panel left=648 top=480 width=571 height=139}
+:::
+::: {.absolute .circle .bg-a5 left=672 top=506 width=86 height=86}
+![](assets/img/ikona-dzwonek.png)
+:::
+::: {.absolute .t .fs20 .b left=782 top=506 width=422 height=43}
+`add_done_callback()`
+:::
+::: {.absolute .t .fs18 left=782 top=557 width=422 height=38}
+wywoła funkcję po zakończeniu
+:::

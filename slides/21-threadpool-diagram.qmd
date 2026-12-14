@@ -1,0 +1,64 @@
+## ThreadPoolExecutor: pula wątków {.l13}
+
+::: {.absolute .panel left=58 top=154 width=557 height=336}
+:::
+
+::: lines
+```{.tikz}
+\begin{tikzpicture}[slajd]
+  \draw[a4] (168,389) -- (336,418);
+  \draw[a4] (336,389) -- (336,418);
+  \draw[a4] (504,389) -- (336,418);
+\end{tikzpicture}
+```
+:::
+
+::: {.absolute .t .fs18 .b .center left=86 top=173 width=499 height=38}
+Jeden proces = jedna kuchnia
+:::
+::: {.absolute .circle .bg-a4 left=115 top=235 width=106 height=106}
+![](assets/img/ikona-osoba.png)
+:::
+::: {.absolute .t .fs15 .center left=96 top=350 width=144 height=34}
+wątek 1
+:::
+::: {.absolute .circle .bg-a4 left=283 top=235 width=106 height=106}
+![](assets/img/ikona-osoba.png)
+:::
+::: {.absolute .t .fs15 .center left=264 top=350 width=144 height=34}
+wątek 2
+:::
+::: {.absolute .circle .bg-a4 left=451 top=235 width=106 height=106}
+![](assets/img/ikona-osoba.png)
+:::
+::: {.absolute .t .fs15 .center left=432 top=350 width=144 height=34}
+wątek 3
+:::
+::: {.absolute .card .bg-a2 .dark .fs18 left=163 top=422 width=346 height=53}
+**wspólna pamięć**
+:::
+
+::: {.absolute .t .fs20 .bullets left=662 top=163 width=557 height=250}
+- Najlepszy, gdy program czeka: sieć, dysk, baza danych
+- Wątki szybko startują i łatwo wymieniają dane
+- Zastosowania: pobieranie plików, API, serwery
+:::
+
+::: {.absolute left=58 top=500 width=1162 height=186}
+```{.python .live layout="split" ratio="58" font="17" setup="fartuch"}
+szef = ThreadPoolExecutor(
+    max_workers=4,                # liczba wątków
+    thread_name_prefix="kucharz", # nazwy
+    initializer=zaloz_fartuch)    # na starcie
+print(list(szef.map(gotuj, ["zupa", "deser"])))
+```
+:::
+
+```{.python .live-setup #fartuch}
+def zaloz_fartuch():
+    print(current_thread().name, "zakłada fartuch")
+```
+
+::: notes
+Kucharze w jednej kuchni: wspólna lodówka, czyli wspólna pamięć. Idealne, gdy program czeka.
+:::

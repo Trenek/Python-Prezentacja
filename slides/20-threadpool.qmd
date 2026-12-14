@@ -1,0 +1,9 @@
+## **ThreadPoolExecutor**, czyli pula wątków {.l2}
+
+::: body
+- **ThreadPoolExecutor** wykonuje zadania w wątkach jednego procesu.
+
+- Wątki **współdzielą pamięć**, więc łatwo wymieniają dane i szybko się uruchamiają.
+
+- Najlepiej **sprawdza się**, gdy **program** głównie **czeka**: na sieć, dysk lub bazę danych.
+:::

@@ -1,0 +1,74 @@
+## ProcessPoolExecutor: pula procesów {.l13}
+
+::: {.absolute .panel left=58 top=154 width=173 height=336}
+:::
+::: {.absolute .circle .bg-a3 left=96 top=178 width=96 height=96}
+![](assets/img/ikona-osoba.png)
+:::
+::: {.absolute .t .fs15 .b .center left=58 top=288 width=173 height=34}
+proces 1
+:::
+::: {.absolute .card .bg-a2 .dark .fs14 left=72 top=341 width=144 height=53}
+pamięć
+:::
+::: {.absolute .card .bg-tx1 .fs14 left=72 top=413 width=144 height=53}
+GIL
+:::
+
+::: {.absolute .panel left=248 top=154 width=173 height=336}
+:::
+::: {.absolute .circle .bg-a3 left=286 top=178 width=96 height=96}
+![](assets/img/ikona-osoba.png)
+:::
+::: {.absolute .t .fs15 .b .center left=248 top=288 width=173 height=34}
+proces 2
+:::
+::: {.absolute .card .bg-a2 .dark .fs14 left=262 top=341 width=144 height=53}
+pamięć
+:::
+::: {.absolute .card .bg-tx1 .fs14 left=262 top=413 width=144 height=53}
+GIL
+:::
+
+::: {.absolute .panel left=438 top=154 width=173 height=336}
+:::
+::: {.absolute .circle .bg-a3 left=476 top=178 width=96 height=96}
+![](assets/img/ikona-osoba.png)
+:::
+::: {.absolute .t .fs15 .b .center left=438 top=288 width=173 height=34}
+proces 3
+:::
+::: {.absolute .card .bg-a2 .dark .fs14 left=452 top=341 width=144 height=53}
+pamięć
+:::
+::: {.absolute .card .bg-tx1 .fs14 left=452 top=413 width=144 height=53}
+GIL
+:::
+
+::: {.absolute .t .fs20 .bullets left=662 top=163 width=557 height=278}
+- Obliczenia mogą iść równolegle na kilku rdzeniach
+- Dane i wyniki są przesyłane między procesami (pickle)
+- Zastosowania: obrazy, analiza danych, symulacje
+:::
+
+::: {.absolute left=58 top=500 width=1162 height=186}
+```{.python .live layout="split" ratio="64" font="17" setup="proces-start"}
+szef = ProcessPoolExecutor(max_workers=4, initializer=start)
+wyniki = szef.map(policz, dane, chunksize=10)  # paczki po 10
+print(list(wyniki))
+```
+:::
+
+```{.python .live-setup #proces-start}
+def start():
+    print("proces", os.getpid(), "startuje")
+
+def policz(x):
+    return x * x
+
+dane = list(range(40))
+```
+
+::: notes
+Osobne kuchnie: każda ma własną pamięć, interpreter i GIL. Dane przesyłamy przez pickle, więc lambda nie przejdzie.
+:::

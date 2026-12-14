@@ -1,0 +1,5 @@
+## **Przykladowy Kod – Google Colab** {.l2}
+
+::: body
+<https://colab.research.google.com/drive/1jywUEWg0yZ55Rac8fWgztbpVKq_WO78_?usp=sharing>
+:::

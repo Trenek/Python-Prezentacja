@@ -1,0 +1,39 @@
+## Ważne klasy {.l13}
+
+::: lines
+```{.tikz}
+\begin{tikzpicture}[slajd]
+  \draw[a6] (413,264) -- (259,389);
+  \draw[a6] (547,264) -- (701,389);
+  \draw[a6] (907,466) -- (955,466);
+\end{tikzpicture}
+```
+:::
+
+::: {.absolute .card .bg-tx1 .fs24 left=288 top=154 width=384 height=106}
+**Executor**
+
+wspólny sposób działania
+:::
+::: {.absolute .card .bg-a4 .fs22 left=58 top=394 width=403 height=144}
+**ThreadPoolExecutor**
+
+wątki, wspólna pamięć
+:::
+::: {.absolute .card .bg-a3 .fs22 left=499 top=394 width=403 height=144}
+**ProcessPoolExecutor**
+
+procesy, osobna pamięć
+:::
+::: {.absolute .card .bg-a1 .fs22 left=960 top=394 width=259 height=144}
+**Future**
+
+stan i wynik zadania
+:::
+::: {.absolute .t .fs13 .center .c-a6 left=902 top=418 width=58 height=34}
+zwraca
+:::
+
+::: notes
+Executor to klasa abstrakcyjna, nie tworzymy jej bezpośrednio. Future powstaje po zleceniu zadania.
+:::

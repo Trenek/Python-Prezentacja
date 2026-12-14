@@ -1,0 +1,51 @@
+## Future - stany {.l13}
+
+::: {.absolute .t .fs21 left=58 top=139 width=1162 height=77}
+Obiekt reprezentujący zlecone zadanie, które może się jeszcze nie skończyć.
+
+Dostajemy go od razu po submit.
+:::
+
+::: lines
+```{.tikz}
+\begin{tikzpicture}[slajd]
+  \draw[a6] (384,331) -- (484,331);
+  \draw[a6] (792,331) -- (892,331);
+  \draw[a1] (230,394) -- (484,533);
+\end{tikzpicture}
+```
+:::
+
+::: {.absolute .card .bg-a2 .dark .fs24 left=86 top=278 width=288 height=106}
+**pending**
+
+czeka
+:::
+::: {.absolute .card .bg-a4 .fs24 left=494 top=278 width=288 height=106}
+**running**
+
+działa
+:::
+::: {.absolute .card .bg-a3 .fs24 left=902 top=278 width=288 height=106}
+**finished**
+
+wynik lub wyjątek
+:::
+::: {.absolute .card .bg-a1 .fs24 left=494 top=480 width=288 height=106}
+**cancelled**
+
+anulowane
+:::
+::: {.absolute .t .fs18 .c-a1 left=221 top=480 width=154 height=34}
+`cancel()`
+:::
+::: {.absolute .circle .bg-a5 left=989 top=461 width=115 height=115}
+![](assets/img/ikona-numerek.png)
+:::
+::: {.absolute .t .fs18 .center .c-a6 left=893 top=590 width=307 height=38}
+numerek w restauracji
+:::
+
+::: notes
+Analogia: numerek w restauracji. Obiektów Future nie tworzymy sami, robi to executor.
+:::

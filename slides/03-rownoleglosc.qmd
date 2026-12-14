@@ -1,0 +1,3 @@
+## **Równoległość** {#rownoleglosc .l2}
+
+![](assets/img/diagram-rownoleglosc.png){.absolute .diagram left=272 top=189 width=808 height=450}

@@ -1,0 +1,43 @@
+## Kod: przygotowanie kuchni {.l13}
+
+::: {.absolute .t .fs18 .c-a6 left=58 top=120 width=1162 height=34}
+Importy, menu i funkcje, które wykonują kucharze.
+:::
+
+::: {.absolute left=58 top=163 width=1162 height=494}
+```{.python .live layout="split" ratio="74" font="18"}
+import os
+import time
+from concurrent.futures import (FIRST_COMPLETED, FIRST_EXCEPTION,
+                                ProcessPoolExecutor, ThreadPoolExecutor,
+                                as_completed, wait)
+from threading import current_thread
+
+MENU = {"pizza": 3, "zupa": 2, "deser": 1, "tost": 1}    # czas w sekundach
+
+def gotuj(danie):
+    time.sleep(MENU[danie])
+    if danie == "tost":
+        raise ValueError("tost się przypalił!")
+    return f"{danie} gotowe"
+
+print(gotuj("deser"))
+```
+:::
+
+```{.python .live-setup #prelude}
+import os
+import time
+from concurrent.futures import (FIRST_COMPLETED, FIRST_EXCEPTION,
+                                ProcessPoolExecutor, ThreadPoolExecutor,
+                                as_completed, wait)
+from threading import current_thread
+
+MENU = {"pizza": 3, "zupa": 2, "deser": 1, "tost": 1}    # czas w sekundach
+
+def gotuj(danie):
+    time.sleep(MENU[danie])
+    if danie == "tost":
+        raise ValueError("tost się przypalił!")
+    return f"{danie} gotowe"
+```

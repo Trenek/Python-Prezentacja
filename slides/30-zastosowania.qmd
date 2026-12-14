@@ -1,0 +1,61 @@
+## Zastosowania {.l13}
+
+::: {.absolute .card .bg-a4 .fs22 left=58 top=144 width=566 height=62}
+**Wątki (czekanie)**
+:::
+::: {.absolute .circle .bg-a4 left=77 top=230 width=67 height=67}
+![](assets/img/ikona-pobieranie.png)
+:::
+::: {.absolute .t .fs20 .vc left=168 top=230 width=442 height=67}
+pobieranie plików i stron
+:::
+::: {.absolute .circle .bg-a4 left=77 top=317 width=67 height=67}
+![](assets/img/ikona-wtyczka.png)
+:::
+::: {.absolute .t .fs20 .vc left=168 top=317 width=442 height=67}
+zapytania do różnych API
+:::
+::: {.absolute .circle .bg-a4 left=77 top=404 width=67 height=67}
+![](assets/img/ikona-serwer.png)
+:::
+::: {.absolute .t .fs20 .vc left=168 top=404 width=442 height=67}
+sprawdzanie serwerów
+:::
+::: {.absolute .circle .bg-a4 left=77 top=491 width=67 height=67}
+![](assets/img/ikona-kopiowanie.png)
+:::
+::: {.absolute .t .fs20 .vc left=168 top=491 width=442 height=67}
+odczyt i kopiowanie plików
+:::
+
+::: {.absolute .card .bg-a3 .fs22 left=653 top=144 width=566 height=62}
+**Procesy (liczenie)**
+:::
+::: {.absolute .circle .bg-a3 left=672 top=230 width=67 height=67}
+![](assets/img/ikona-obraz.png)
+:::
+::: {.absolute .t .fs20 .vc left=763 top=230 width=442 height=67}
+obróbka zdjęć
+:::
+::: {.absolute .circle .bg-a3 left=672 top=317 width=67 height=67}
+![](assets/img/ikona-wykres.png)
+:::
+::: {.absolute .t .fs20 .vc left=763 top=317 width=442 height=67}
+analiza dużych danych
+:::
+::: {.absolute .circle .bg-a3 left=672 top=404 width=67 height=67}
+![](assets/img/ikona-kosci.png)
+:::
+::: {.absolute .t .fs20 .vc left=763 top=404 width=442 height=67}
+symulacje, np. Monte Carlo
+:::
+::: {.absolute .circle .bg-a3 left=672 top=491 width=67 height=67}
+![](assets/img/ikona-kalkulator.png)
+:::
+::: {.absolute .t .fs20 .vc left=763 top=491 width=442 height=67}
+obliczenia matematyczne
+:::
+
+::: notes
+Przydają się przy wielu niezależnych zadaniach. Nie warto, gdy zadań jest mało, są bardzo krótkie albo zależą od siebie.
+:::

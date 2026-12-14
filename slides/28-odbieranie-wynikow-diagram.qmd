@@ -1,0 +1,73 @@
+## Odbieranie wyników {.l13}
+
+::: {.absolute .t .fs20 .c-a6 left=58 top=134 width=1162 height=38}
+Zlecamy: pizza (3 s), zupa (2 s), deser (1 s)
+:::
+
+::: lines
+```{.tikz}
+\begin{tikzpicture}[slajd]
+  \draw[a6, -, line width=1.5bp] (413,261) -- (1191,261);
+  \draw[a6, -, line width=1.5bp] (413,400) -- (1191,400);
+  \draw[a6, -, line width=1.5bp] (413,539) -- (1191,539);
+  \fill[a4] (1162.5,261) circle[radius=16.5];
+  \fill[a3] (662.5,400) circle[radius=16.5];
+  \fill[a3] (912.5,400) circle[radius=16.5];
+  \fill[a3] (1162.5,400) circle[radius=16.5];
+  \fill[a1] (662.5,539) circle[radius=16.5];
+\end{tikzpicture}
+```
+:::
+
+::: {.absolute .t .fs22 .b left=58 top=221 width=317 height=43}
+`map`
+:::
+::: {.absolute .t .fs15 .c-a6 left=58 top=269 width=326 height=34}
+kolejność zleceń
+:::
+::: {.absolute .t .fs16 .center left=1047 top=286 width=231 height=34}
+pizza, zupa, deser
+:::
+
+::: {.absolute .t .fs22 .b left=58 top=360 width=317 height=43}
+`as_completed`
+:::
+::: {.absolute .t .fs15 .c-a6 left=58 top=408 width=326 height=34}
+kolejność kończenia
+:::
+::: {.absolute .t .fs16 .center left=547 top=425 width=231 height=34}
+deser
+:::
+::: {.absolute .t .fs16 .center left=797 top=425 width=231 height=34}
+zupa
+:::
+::: {.absolute .t .fs16 .center left=1047 top=425 width=231 height=34}
+pizza
+:::
+
+::: {.absolute .t .fs22 .b left=58 top=499 width=317 height=43}
+`wait`
+:::
+::: {.absolute .t .fs15 .c-a6 left=58 top=547 width=326 height=34}
+FIRST_COMPLETED: pierwszy
+:::
+::: {.absolute .t .fs16 .center left=547 top=564 width=231 height=34}
+deser
+:::
+
+::: {.absolute .t .fs14 .center .c-a6 left=374 top=629 width=77 height=29}
+0 s
+:::
+::: {.absolute .t .fs14 .center .c-a6 left=624 top=629 width=77 height=29}
+1 s
+:::
+::: {.absolute .t .fs14 .center .c-a6 left=874 top=629 width=77 height=29}
+2 s
+:::
+::: {.absolute .t .fs14 .center .c-a6 left=1124 top=629 width=77 height=29}
+3 s
+:::
+
+::: notes
+Pizza 3 s, zupa 2 s, deser 1 s. map oddaje w kolejności zleceń, więc wszystko widzimy dopiero po 3 s. as_completed po 1, 2 i 3 s. wait z FIRST_COMPLETED wraca po 1 s. Domyślnie wait czeka na wszystkie.
+:::

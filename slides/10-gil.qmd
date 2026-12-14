@@ -1,0 +1,11 @@
+## **Współbieżność i GIL** {.l2}
+
+::: body
+- GIL (Global Interpreter Lock) to blokada w CPythonie. **Tylko wątek, który ją trzyma, może wykonywać kod Pythona**.
+
+- Przy czekaniu (sieć, dysk, sleep) wątek zwalnia GIL.
+
+- **Każdy proces ma własny GIL**, dlatego procesy liczą równolegle.
+
+- **Ciekawostka**: nowsze wersje Pythona mają opcjonalny build bez GIL.
+:::

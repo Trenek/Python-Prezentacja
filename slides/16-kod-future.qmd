@@ -1,0 +1,30 @@
+## Kod: Future, numerek zamówienia {.l13}
+
+::: {.absolute .t .fs18 .c-a6 left=58 top=120 width=1162 height=34}
+Stan zadania, anulowanie i callback.
+:::
+
+::: {.absolute left=58 top=163 width=1162 height=494}
+```{.python .live layout="split" ratio="76" font="15"}
+def demo_future():
+    """FUTURE: NUMEREK ZAMÓWIENIA"""
+    with ThreadPoolExecutor(max_workers=1) as szef:     # jeden kucharz
+        zupa = szef.submit(gotuj, "zupa")
+        pizza = szef.submit(gotuj, "pizza")             # czeka w kolejce
+
+        # callback: uruchomi się sam, gdy zupa będzie gotowa
+        zupa.add_done_callback(lambda f: print("DZWONEK:", f.result()))
+
+        time.sleep(0.5)
+        print("zupa się gotuje?  ", zupa.running())     # True
+        print("pizza się gotuje? ", pizza.running())    # False
+        print("anuluję pizzę:    ", pizza.cancel())     # True
+        print("anuluję zupę:     ", zupa.cancel())      # False, za późno bo juz uruchomiona
+
+        while not zupa.done():
+            print("klient czeka...")
+            time.sleep(0.5)
+
+demo_future()
+```
+:::

@@ -1,0 +1,34 @@
+## Kod: procesy liczą kalorie {.l13}
+
+::: {.absolute .t .fs18 .c-a6 left=58 top=120 width=1162 height=34}
+Obliczenia w osobnych procesach, paczki po 2 (chunksize).
+:::
+
+::: {.absolute .t .fs18 left=58 top=166 width=751 height=97}
+<pre class="static-code"><b>def policz_kalorie(skladniki):</b>
+    # funkcja dla procesów: musi być na górze pliku
+    return <b>os.getpid(), sum(range(skladniki))</b></pre>
+:::
+
+::: {.absolute left=58 top=282 width=1162 height=250}
+```{.python .live layout="split" ratio="68" font="17" setup="kalorie" placeholder="OUTPUT\nproces 449: 499999500000 kalorii\nproces 449: 1999999000000 kalorii\nproces 448: 4499998500000 kalorii\nproces 448: 7999998000000 kalorii"}
+def demo_procesy():
+    """PROCESY: LICZENIE KALORII"""
+    dania = [1_000_000, 2_000_000, 3_000_000, 4_000_000]
+    with ProcessPoolExecutor(max_workers=2) as szef:
+        for pid, kalorie in szef.map(policz_kalorie, dania, chunksize=2):
+            print(f"proces {pid}: {kalorie} kalorii")
+
+demo_procesy()
+```
+:::
+
+```{.python .live-setup #kalorie}
+def policz_kalorie(skladniki):
+    # funkcja dla procesów: musi być na górze pliku
+    return os.getpid(), sum(range(skladniki))
+```
+
+::: {.absolute .t .fs20 left=58 top=548 width=1162 height=100}
+**chunksize=2** sprawia, że zadania idą **paczkami po dwa**: 1 i 2 mln trafiają do jednego procesu, a 3 i 4 mln do drugiej paczki. Zwykle bierze ją drugi proces
+:::

@@ -1,0 +1,9 @@
+## **Concurrent Executors – Co to?** {.l2}
+
+::: body
+- **Concurrent executors** to wysokopoziomowe narzędzie z modułu **concurrent.futures**, które **uruchamia wiele zadań współbieżnie**, a Ty nie musisz sam zarządzać wątkami, procesami ani kolejkami.
+
+- Gdy wszyscy są zajęci, kolejne zadania czekają w kolejce.
+
+- Dajesz funkcję i dane, a executor rozdziela pracę między pracownikow i zbiera wyniki.
+:::

@@ -1,0 +1,57 @@
+## Concurrent Executors: co to? {.l13}
+
+::: {.absolute .t .fs24 left=58 top=139 width=1162 height=86}
+Można to porównać do kierownika, który przydziela pracę zespołowi i zbiera efekty.
+
+Dobra analogia to jest restauracja
+:::
+
+::: lines
+```{.tikz}
+\begin{tikzpicture}[slajd]
+  \draw[a6] (269,370) -- (374,370);
+  \draw[a6] (576,370) -- (681,370);
+  \draw[a6] (883,370) -- (988,370);
+\end{tikzpicture}
+```
+:::
+
+::: {.absolute .circle .bg-a4 left=86 top=288 width=164 height=164}
+![](assets/img/ikona-paragon.png)
+:::
+::: {.absolute .t .fs24 .b .center left=48 top=470 width=240 height=43}
+Zadania
+:::
+::: {.absolute .t .fs18 .center .c-a6 left=48 top=518 width=240 height=38}
+zamówienia
+:::
+
+::: {.absolute .circle .bg-a1 left=393 top=288 width=164 height=164}
+![](assets/img/ikona-szef.png)
+:::
+::: {.absolute .t .fs24 .b .center left=355 top=470 width=240 height=43}
+Executor
+:::
+::: {.absolute .t .fs18 .center .c-a6 left=355 top=518 width=240 height=38}
+szef kuchni
+:::
+
+::: {.absolute .circle .bg-a3 left=700 top=288 width=164 height=164}
+![](assets/img/ikona-zespol.png)
+:::
+::: {.absolute .t .fs24 .b .center left=662 top=470 width=240 height=43}
+Workers
+:::
+::: {.absolute .t .fs18 .center .c-a6 left=662 top=518 width=240 height=38}
+kucharze
+:::
+
+::: {.absolute .circle .bg-a2 left=1007 top=288 width=164 height=164}
+![](assets/img/ikona-danie.png)
+:::
+::: {.absolute .t .fs24 .b .center left=969 top=470 width=240 height=43}
+Wyniki
+:::
+::: {.absolute .t .fs18 .center .c-a6 left=969 top=518 width=240 height=38}
+gotowe dania
+:::

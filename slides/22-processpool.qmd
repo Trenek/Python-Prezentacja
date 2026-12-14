@@ -1,0 +1,16 @@
+## **ProcessPoolExecutor**, czyli pula procesów {.l2}
+
+::: {.body .scale925}
+- **ProcessPoolExecutor** wykonuje zadania w osobnych procesach.
+- Każdy ma własną pamięć, interpreter i GIL, więc obliczenia mogą działać równolegle na kilku rdzeniach.
+
+**Zastosowania**: przetwarzanie obrazów, analiza danych, symulacje.
+
+::: tight
+**Najważniejsze parametry**:
+
+- \- **max_workers**&emsp;&emsp;liczba procesów (domyślnie zależy od liczby CPU)
+- \- **initializer**&emsp;&emsp;funkcja uruchamiana na starcie każdego procesu
+- \- **chunksize**&emsp;&emsp;(w map) ile elementów trafia do procesu w jednej paczce
+:::
+:::

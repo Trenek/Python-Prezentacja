@@ -1,0 +1,64 @@
+## Współbieżność i GIL {.l13}
+
+::: lines
+```{.tikz}
+\begin{tikzpicture}[slajd]
+  \draw[a4] (259,243) -- (379,329);
+  \draw[a4] (259,329) -- (379,329);
+  \draw[a4] (259,415) -- (379,329);
+  \draw[a3] (946,243) -- (1032,243);
+  \draw[a3] (946,329) -- (1032,329);
+  \draw[a3] (946,415) -- (1032,415);
+\end{tikzpicture}
+```
+:::
+
+::: {.absolute .t .fs22 .b .c-a4 left=58 top=144 width=538 height=43}
+Wątki: jeden GIL
+:::
+::: {.absolute .card .bg-a4 .fs18 left=58 top=212 width=192 height=62}
+wątek 1
+:::
+::: {.absolute .card .bg-a4 .fs18 left=58 top=298 width=192 height=62}
+wątek 2
+:::
+::: {.absolute .card .bg-a4 .fs18 left=58 top=384 width=192 height=62}
+wątek 3
+:::
+::: {.absolute .circle .bg-a2 left=394 top=269 width=120 height=120}
+![](assets/img/ikona-klodka.png)
+:::
+::: {.absolute .t .fs18 .center .c-a6 left=346 top=398 width=216 height=38}
+tylko jeden naraz
+:::
+
+::: {.absolute .t .fs22 .b .c-a3 left=682 top=144 width=538 height=43}
+Procesy: każdy ma własny
+:::
+::: {.absolute .card .bg-a3 .fs18 left=682 top=212 width=250 height=62}
+proces 1
+:::
+::: {.absolute .circle .bg-a2 left=1046 top=212 width=62 height=62}
+![](assets/img/ikona-klodka.png)
+:::
+::: {.absolute .card .bg-a3 .fs18 left=682 top=298 width=250 height=62}
+proces 2
+:::
+::: {.absolute .circle .bg-a2 left=1046 top=298 width=62 height=62}
+![](assets/img/ikona-klodka.png)
+:::
+::: {.absolute .card .bg-a3 .fs18 left=682 top=384 width=250 height=62}
+proces 3
+:::
+::: {.absolute .circle .bg-a2 left=1046 top=384 width=62 height=62}
+![](assets/img/ikona-klodka.png)
+:::
+
+::: {.absolute .t .fs18 .bullets left=58 top=499 width=1162 height=134}
+- Przy obliczeniach wątki walczą o GIL i zwykle nic nie przyspieszają.
+- Domyślnie co 5 ms Python wymusza zmianę wątku.
+:::
+
+::: notes
+GIL to blokada w CPythonie. Analogia: jeden wspólny nóż w kuchni. Przy czekaniu wątek go odkłada. Procesy to osobne kuchnie, każda z własnym nożem. Nowsze wersje Pythona mają opcjonalny build bez GIL.
+:::

@@ -1,0 +1,10 @@
+## **Przypomnienie** {.l2}
+
+::: {.body .fs32}
+- Współbieżność to **radzenie sobie z wieloma zadaniami naraz**: kilka zadań jest rozpoczętych i każde posuwa się do przodu, choć niekoniecznie w tej samej chwili.
+
+- **Równoległość** to faktyczne wykonywanie ich jednocześnie, np. na wielu rdzeniach.
+
+**Przyklad** : jeden kucharz pilnuje trzech garnków (współbieżność),\
+Trzech kucharzy gotuje naraz (równoległość).
+:::

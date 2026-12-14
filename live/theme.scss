@@ -1,0 +1,194 @@
+/*-- scss:defaults --*/
+
+// Motyw "Office" z oryginalnego pptx (Aptos, kolory akcentów).
+$font-family-sans-serif: Aptos, "Segoe UI", "Helvetica Neue", Arial, sans-serif !default;
+$font-family-monospace: Consolas, "JetBrains Mono", "DejaVu Sans Mono", Menlo, monospace !default;
+$body-bg: #ffffff;
+$body-color: #000000;
+$link-color: #467886;
+$presentation-heading-font: "Aptos Display", Aptos, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+$presentation-heading-color: #000000;
+$presentation-heading-font-weight: 400;
+$presentation-font-size-root: 32px;
+$presentation-line-height: 1.15;
+
+/*-- scss:rules --*/
+
+:root {
+  --tx1: #000000;
+  --bg1: #ffffff;
+  --bg2: #e8e8e8;
+  --a1: #156082;
+  --a2: #e97132;
+  --a3: #196b24;
+  --a4: #0f9ed5;
+  --a5: #a02b93;
+  --a6: #4ea72e;
+  --code-bg: #1b1f2c;
+  --code-fg: #e8eaf0;
+  --code-kw: #f2789f;
+  --code-str: #a8d672;
+  --code-com: #8f9bb3;
+  --code-num: #f7a35c;
+  --code-fn: #6fc3ff;
+}
+
+.reveal .slides section.slide {
+  padding: 0;
+  height: 720px;
+}
+
+.reveal .slides section p { margin: 0; }
+.reveal strong { font-weight: 700; }
+.reveal code { font-family: $font-family-monospace; color: inherit; background: none; padding: 0; }
+.reveal .t code, .reveal .card code { font-size: 1em; }
+
+// ---- slajd tytułowy (layout 1) ----
+.reveal .slides section.l1 > h2 {
+  // pole 86,106 1108x304, tekst wyrównany do dołu
+  position: absolute; left: 86px; bottom: 310px; width: 1108px;
+  text-align: center; font-size: 80px; line-height: 1.08; margin: 0;
+}
+.reveal .slides section.l1 .subtitle {
+  position: absolute; left: 160px; top: 485px; width: 960px; height: 174px;
+  text-align: center; font-size: 37.3px; line-height: 1.08;
+  p { margin-top: 13px; }
+}
+
+// ---- "Tytuł i zawartość" (layout 2) ----
+.reveal .slides section.l2 > h2 {
+  // pole 88,38 1104x139, tekst wyśrodkowany w pionie
+  position: absolute; left: 88px; top: 107.5px; width: 1104px; transform: translateY(-50%);
+  font-size: 58.7px; line-height: 1.08; margin: 0;
+}
+.reveal .slides section.l2 .body {
+  position: absolute; left: 88px; top: 192px; width: 1104px; height: 457px;
+  // interlinia z pptx: 90% (a 80% na slajdzie z autodopasowaniem) naturalnej wysokości
+  // linii czcionki ≈ 1,2 × rozmiar, więc w CSS 0,9 × 1,2 = 1.08 i 0,8 × 1,2 = 0.96
+  --lh: 1.08;
+  font-size: 37.3px; line-height: var(--lh);
+  &.scale925 { --lh: 0.96; font-size: 34.5px; }
+  // Odstępy jak w pptx: kolejny akapit = 13px, pusty akapit = +1 linijka.
+  // Pusta linijka stoi między blokami (lista / akapit) i między punktami luźnej listy;
+  // ciasna lista i blok `::: tight` jej nie mają.
+  --gap: calc(26px + var(--lh) * 1em);
+  > *, li { margin: 13px 0 0 0; }
+  > * + * { margin-top: var(--gap); }
+  li:has(> p) + li { margin-top: var(--gap); }
+  li > p { margin: 0; }
+  p { line-height: inherit; }   // reveal.js daje akapitom własne 1.3
+  .tight > * + * { margin-top: 13px; }
+  ul { display: block; margin-left: 0; margin-right: 0; padding: 0 0 0 24px; list-style: none; }
+  li { position: relative; }
+  li::before { content: "•"; font-family: Arial, sans-serif; position: absolute; left: -24px; }
+  a { overflow-wrap: anywhere; }
+}
+
+// ---- layout 13 (tytuł na górze, swobodne kształty) ----
+.reveal .slides section.l13 > h2 {
+  // pole 58,34 1162x82, tekst wyśrodkowany w pionie
+  position: absolute; left: 58px; top: 75px; width: 1162px; transform: translateY(-50%);
+  font-size: 48px; font-weight: 700; line-height: 1.2; margin: 0;
+}
+
+// ---- klocki do odtwarzania kształtów pptx ----
+// width/height z pptx obejmują też wewnętrzny margines (jak w PowerPoincie)
+.reveal .slides section .absolute { box-sizing: border-box; }
+
+.reveal .slides section {
+  .t { line-height: 1.2; }   // pojedyncza interlinia z pptx
+  .t p + p { margin-top: 0.15em; }
+  .center { text-align: center; }
+  .vc { display: flex; flex-direction: column; justify-content: center; }
+  .b { font-weight: 700; }
+
+  .circle {
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    p, figure, .quarto-figure, .quarto-figure > div { display: contents; margin: 0; }
+    img { width: 52%; height: 52%; margin: 0; max-width: none; max-height: none; }
+  }
+  .card {
+    border-radius: 14px; display: flex; flex-direction: column; justify-content: center;
+    align-items: center; text-align: center; line-height: 1.2; color: var(--bg1); padding: 0 10px;
+    p + p { margin-top: 4px; }
+  }
+  .panel { border-radius: 16px; background: var(--bg2); }
+  .dark { color: var(--tx1); }
+
+  .bullets {
+    ul { display: block; margin: 0; padding: 0 0 0 1.1em; }
+    li { margin: 0 0 0.35em 0; }
+  }
+
+  .static-code {
+    font-family: $font-family-monospace; white-space: pre; line-height: 1.2; margin: 0;
+    background: none; box-shadow: none; width: auto; font-size: inherit;
+    code { white-space: pre; max-height: none; padding: 0; overflow: visible; }
+  }
+
+  // ::: lines  –  diagram TikZ na całą powierzchnię slajdu (1280×720), pod kształtami
+  .lines {
+    position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none;
+    p { margin: 0; }
+    img { display: block; width: 1280px; height: 720px; margin: 0; max-width: none; max-height: none; }
+  }
+  img.diagram { margin: 0; max-width: none; max-height: none; }
+}
+
+@each $name in (a1, a2, a3, a4, a5, a6, tx1, bg2) {
+  .reveal .bg-#{$name} { background: var(--#{$name}); }
+  .reveal .c-#{$name} { color: var(--#{$name}); }
+}
+
+// .fsN = N punktów jak w PowerPoincie (CSS: 1pt = 4/3 px), np. .fs10, .fs18, .fs32.
+// Selektor jest tak samo szczegółowy jak reguły układów (.l2 .body) i stoi po nich, więc wygrywa.
+@for $pt from 1 through 96 {
+  .reveal .slides section.slide .fs#{$pt} { font-size: #{$pt}pt; }
+}
+
+.reveal .slide-number { font-size: 16px; color: #8f8f8f; background: none; }
+
+// tytuły przesunięte ręcznie w oryginale (slajdy 3 i 4)
+.reveal .slides section#rownoleglosc > h2 { left: 431px; top: 93.5px; width: 507px; }
+.reveal .slides section#wspolbieznosc > h2 { left: 395px; top: 118.5px; width: 490px; }
+.reveal .slides section#tytul > h2 { font-weight: 400; }
+.reveal .slides section#executors-tytul > h2 {
+  left: 77px; top: 245px; width: 787px; font-size: 64px;
+}
+
+// ---- komórki uruchamiane na żywo (live/live-run.js) ----
+.reveal .live-cell {
+  display: grid; width: 100%; height: 100%; border-radius: 14px; overflow: hidden;
+  background: var(--code-bg); color: var(--code-fg);
+  &.live-split { grid-template-columns: var(--live-ratio) 1fr; }
+  &.live-stack { grid-template-rows: var(--live-ratio) 1fr; }
+
+  // przezroczysty textarea nałożony na podświetlony <pre>
+  .live-editor { overflow: auto; min-width: 0; min-height: 0; padding: 14px 18px; }
+  .live-code { position: relative; display: inline-block; min-width: 100%; }
+  .live-hl, textarea {
+    font: var(--live-font)/1.32 $font-family-monospace; white-space: pre; tab-size: 4;
+    margin: 0; padding: 0; border: 0;
+  }
+  .live-hl { background: none; box-shadow: none; width: auto; color: inherit;
+    code { font: inherit; padding: 0; max-height: none; overflow: visible; background: none; color: inherit; } }
+  textarea { position: absolute; inset: 0; resize: none; overflow: hidden; outline: none;
+    background: transparent; color: transparent; caret-color: #fff; }
+
+  .tok-c { color: var(--code-com); }
+  .tok-s { color: var(--code-str); }
+  .tok-n { color: var(--code-num); }
+  .tok-k { color: var(--code-kw); }
+  .tok-f { color: var(--code-fn); }
+
+  .live-out { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #11141d; }
+  .live-bar { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px;
+    font-size: 15px; color: var(--code-com); background: #161a26; }
+  button { font: 700 15px $font-family-sans-serif; padding: 5px 10px; border: 0; border-radius: 6px;
+    background: var(--a6); color: #fff; cursor: pointer; &:disabled { opacity: 0.5; } }
+  .live-output {
+    flex: 1; margin: 0; padding: 10px 14px; overflow: auto; background: none; box-shadow: none;
+    width: auto; max-height: none; font: 16px/1.3 $font-family-monospace; white-space: pre-wrap;
+    &:empty::before { content: attr(data-placeholder); color: #6b7489; }
+  }
+}

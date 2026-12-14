@@ -1,0 +1,69 @@
+---
+pagetitle: "Concurrency In Python"
+lang: pl
+format:
+  revealjs:
+    theme: [default, live/theme.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    slide-number: true
+    auto-stretch: false
+    transition: none
+    hash: true
+    include-after-body:
+      - text: '<script src="live/live-run.js"></script>'
+filters:
+  - diagram
+diagram:
+  cache: false   # cache nie widzi zmian w preambule poniżej, więc zostawiałby stare obrazki
+  engine:
+    tikz:
+      # styl [slajd]: 1 jednostka = 1 px slajdu 1280×720, oś y w dół (jak left/top),
+      # linia ciągła 2,5 pt z grotem; kolory a1–a6 jak w live/theme.scss
+      header-includes:
+        - \usetikzlibrary{arrows.meta}
+        - \definecolor{a1}{HTML}{156082}
+        - \definecolor{a2}{HTML}{E97132}
+        - \definecolor{a3}{HTML}{196B24}
+        - \definecolor{a4}{HTML}{0F9ED5}
+        - \definecolor{a5}{HTML}{A02B93}
+        - \definecolor{a6}{HTML}{4EA72E}
+        - |
+          \tikzset{slajd/.style={x=0.75bp, y=-0.75bp, line width=2.5bp,
+            -{Triangle[length=10pt, width=10pt]},
+            execute at begin picture={\useasboundingbox (0,0) rectangle (1280,720);}}}
+---
+
+{{< include slides/01-tytul.qmd >}}
+{{< include slides/02-przypomnienie.qmd >}}
+{{< include slides/03-rownoleglosc.qmd >}}
+{{< include slides/04-wspolbieznosc.qmd >}}
+{{< include slides/05-modele-wspolbieznosci.qmd >}}
+{{< include slides/06-pusty.qmd >}}
+{{< include slides/07-executors-tytul.qmd >}}
+{{< include slides/08-executors-co-to.qmd >}}
+{{< include slides/09-executors-analogia.qmd >}}
+{{< include slides/10-gil.qmd >}}
+{{< include slides/11-gil-diagram.qmd >}}
+{{< include slides/12-wazne-klasy.qmd >}}
+{{< include slides/13-future.qmd >}}
+{{< include slides/14-future-stany.qmd >}}
+{{< include slides/15-future-metody.qmd >}}
+{{< include slides/16-kod-future.qmd >}}
+{{< include slides/17-executor.qmd >}}
+{{< include slides/18-executor-metody.qmd >}}
+{{< include slides/19-jak-dzialaja-executory.qmd >}}
+{{< include slides/20-threadpool.qmd >}}
+{{< include slides/21-threadpool-diagram.qmd >}}
+{{< include slides/22-processpool.qmd >}}
+{{< include slides/23-processpool-diagram.qmd >}}
+{{< include slides/24-kod-procesy.qmd >}}
+{{< include slides/25-odbieranie-wynikow.qmd >}}
+{{< include slides/26-kod-przygotowanie-kuchni.qmd >}}
+{{< include slides/27-kod-kuchnia.qmd >}}
+{{< include slides/28-odbieranie-wynikow-diagram.qmd >}}
+{{< include slides/29-obsluga-bledow.qmd >}}
+{{< include slides/30-zastosowania.qmd >}}
+{{< include slides/31-colab.qmd >}}
