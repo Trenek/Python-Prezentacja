@@ -24,6 +24,10 @@ $presentation-line-height: 1.15;
   --a4: #0f9ed5;
   --a5: #a02b93;
   --a6: #4ea72e;
+  // kolory z diagramów równoległość / współbieżność (slajdy 3 i 4)
+  --cpu: #00ae9c;
+  --zad1: #00b3f0;
+  --zad2: #c26484;
   --code-bg: #1b1f2c;
   --code-fg: #e8eaf0;
   --code-kw: #f2789f;
@@ -135,7 +139,7 @@ $presentation-line-height: 1.15;
   img.diagram { margin: 0; max-width: none; max-height: none; }
 }
 
-@each $name in (a1, a2, a3, a4, a5, a6, tx1, bg2) {
+@each $name in (a1, a2, a3, a4, a5, a6, tx1, bg2, cpu, zad1, zad2) {
   .reveal .bg-#{$name} { background: var(--#{$name}); }
   .reveal .c-#{$name} { color: var(--#{$name}); }
 }

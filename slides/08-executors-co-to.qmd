@@ -5,5 +5,5 @@
 
 - Gdy wszyscy są zajęci, kolejne zadania czekają w kolejce.
 
-- Dajesz funkcję i dane, a executor rozdziela pracę między pracownikow i zbiera wyniki.
+- Dajesz funkcję i dane, a executor rozdziela pracę między pracowników i zbiera wyniki.
 :::

@@ -1,3 +1,38 @@
-## **Współbieżnosc** {#wspolbieznosc .l2}
+## **Współbieżność** {#wspolbieznosc .l2}
 
-![](assets/img/diagram-wspolbieznosc.png){.absolute .diagram left=152 top=230 width=976 height=301}
+::: lines
+```{.tikz}
+\begin{tikzpicture}[slajd]
+  % zadanie 1: pracuje, czeka, pracuje
+  \draw[kropki] (390,319) -- (416,319);
+  \draw[kropki] (553,319) -- (662,319);
+  \draw[kropki] (762,319) -- (926,319);
+  \draw[a1, line width=2bp] (926,319) -- (943,319);
+  % zadanie 2: czeka, pracuje, czeka, pracuje
+  \draw[kropki] (390,449) -- (564,449);
+  \draw[kropki] (649,449) -- (772,449);
+  \draw[kropki] (888,449) -- (926,449);
+  \draw[a1, line width=2bp] (926,449) -- (943,449);
+\end{tikzpicture}
+```
+:::
+
+::: {.absolute .card .bg-cpu .fs20 left=199 top=284 width=191 height=197}
+**CPU**
+:::
+
+::: {.absolute .bg-zad1 left=416 top=295 width=137 height=48}
+:::
+::: {.absolute .bg-zad1 left=662 top=295 width=100 height=48}
+:::
+::: {.absolute .t .fs20 .c-a1 .vc left=971 top=295 width=150 height=48}
+Task 1
+:::
+
+::: {.absolute .bg-zad2 left=564 top=424 width=85 height=50}
+:::
+::: {.absolute .bg-zad2 left=772 top=424 width=116 height=50}
+:::
+::: {.absolute .t .fs20 .c-a1 .vc left=971 top=424 width=150 height=50}
+Task 2
+:::

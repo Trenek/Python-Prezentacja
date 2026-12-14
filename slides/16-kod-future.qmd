@@ -19,7 +19,7 @@ def demo_future():
         print("zupa się gotuje?  ", zupa.running())     # True
         print("pizza się gotuje? ", pizza.running())    # False
         print("anuluję pizzę:    ", pizza.cancel())     # True
-        print("anuluję zupę:     ", zupa.cancel())      # False, za późno bo juz uruchomiona
+        print("anuluję zupę:     ", zupa.cancel())      # False, za późno bo już uruchomiona
 
         while not zupa.done():
             print("klient czeka...")

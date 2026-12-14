@@ -34,6 +34,7 @@ diagram:
           \tikzset{slajd/.style={x=0.75bp, y=-0.75bp, line width=2.5bp,
             -{Triangle[length=10pt, width=10pt]},
             execute at begin picture={\useasboundingbox (0,0) rectangle (1280,720);}}}
+          \tikzset{kropki/.style={a1, line width=2bp, dash pattern=on 3.5bp off 8.5bp, -}}
 ---
 
 {{< include slides/01-tytul.qmd >}}

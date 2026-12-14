@@ -1,3 +1,32 @@
 ## **Równoległość** {#rownoleglosc .l2}
 
-![](assets/img/diagram-rownoleglosc.png){.absolute .diagram left=272 top=189 width=808 height=450}
+::: lines
+```{.tikz}
+\begin{tikzpicture}[slajd]
+  \draw[kropki] (468,262) -- (490,262);
+  \draw[kropki] (885,262) -- (910,262);
+  \draw[a1, line width=2bp] (910,262) -- (923,262);
+  \draw[kropki] (468,464) -- (490,464);
+  \draw[kropki] (885,464) -- (910,464);
+  \draw[a1, line width=2bp] (910,464) -- (923,464);
+\end{tikzpicture}
+```
+:::
+
+::: {.absolute .card .bg-cpu .fs17 left=310 top=232 width=158 height=161}
+**CPU**
+:::
+::: {.absolute .bg-zad1 left=490 top=242 width=395 height=40}
+:::
+::: {.absolute .t .fs17 .c-a1 .vc left=946 top=242 width=150 height=40}
+Task 1
+:::
+
+::: {.absolute .card .bg-cpu .fs17 left=310 top=429 width=158 height=161}
+**CPU**
+:::
+::: {.absolute .bg-zad2 left=490 top=444 width=395 height=40}
+:::
+::: {.absolute .t .fs17 .c-a1 .vc left=946 top=444 width=150 height=40}
+Task 2
+:::

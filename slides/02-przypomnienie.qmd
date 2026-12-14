@@ -5,6 +5,6 @@
 
 - **Równoległość** to faktyczne wykonywanie ich jednocześnie, np. na wielu rdzeniach.
 
-**Przyklad** : jeden kucharz pilnuje trzech garnków (współbieżność),\
+**Przykład** : jeden kucharz pilnuje trzech garnków (współbieżność),\
 Trzech kucharzy gotuje naraz (równoległość).
 :::
